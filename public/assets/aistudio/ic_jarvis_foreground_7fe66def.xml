@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Soft glow behind the core -->
+    <path
+        android:fillColor="#3300B4FF"
+        android:pathData="M34,54 a20,20 0 1,1 40,0 a20,20 0 1,1 -40,0" />
+
+    <!-- Outer ring (partial arc) -->
+    <path
+        android:pathData="M26,54 a28,28 0 1,1 56,0 a28,28 0 1,1 -56,0"
+        android:strokeColor="#00B4FF"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:trimPathStart="0.05"
+        android:trimPathEnd="0.7" />
+
+    <!-- Outer ring faint remainder -->
+    <path
+        android:pathData="M26,54 a28,28 0 1,1 56,0 a28,28 0 1,1 -56,0"
+        android:strokeColor="#4000B4FF"
+        android:strokeWidth="1"
+        android:strokeLineCap="round" />
+
+    <!-- Inner ring (partial arc, other side) -->
+    <path
+        android:pathData="M34,54 a20,20 0 1,1 40,0 a20,20 0 1,1 -40,0"
+        android:strokeColor="#9FE6FF"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:trimPathStart="0.45"
+        android:trimPathEnd="0.95" />
+
+    <!-- Glowing nucleus -->
+    <path
+        android:fillColor="#00B4FF"
+        android:pathData="M42,54 a12,12 0 1,1 24,0 a12,12 0 1,1 -24,0" />
+    <path
+        android:fillColor="#EAF9FF"
+        android:pathData="M48,54 a6,6 0 1,1 12,0 a6,6 0 1,1 -12,0" />
+</vector>

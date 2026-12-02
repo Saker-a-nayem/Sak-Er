@@ -1,0 +1,235 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User settings and assistant preferences for JARVIS Bangla",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "email": { "type": "string", "description": "Optional user email" },
+        "language": { "type": "string", "enum": ["bn", "en", "ar"], "description": "Interface language" },
+        "voiceName": { "type": "string", "description": "Gemini TTS voice profile" },
+        "autoSpeak": { "type": "boolean", "description": "Auto speak AI replies via TTS" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "displayName", "language", "voiceName", "autoSpeak", "createdAt", "updatedAt"]
+    },
+    "TaskItem": {
+      "title": "TaskItem",
+      "description": "Daily task item",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "priority": { "type": "string", "enum": ["HIGH", "MEDIUM", "LOW"] },
+        "category": { "type": "string" },
+        "dueDate": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "priority", "category", "dueDate", "completed", "createdAt", "updatedAt"]
+    },
+    "ReminderItem": {
+      "title": "ReminderItem",
+      "description": "Smart reminder with local alarm schedule",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "timeLabel": { "type": "string" },
+        "triggerAtMillis": { "type": "integer" },
+        "recurrence": { "type": "string", "enum": ["ONCE", "DAILY", "WEEKLY"] },
+        "enabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "timeLabel", "triggerAtMillis", "recurrence", "enabled", "createdAt", "updatedAt"]
+    },
+    "CalendarEvent": {
+      "title": "CalendarEvent",
+      "description": "Calendar schedule event",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "notes": { "type": "string" },
+        "dateIso": { "type": "string" },
+        "timeLabel": { "type": "string" },
+        "category": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "notes", "dateIso", "timeLabel", "category", "createdAt", "updatedAt"]
+    },
+    "NoteItem": {
+      "title": "NoteItem",
+      "description": "User note or idea with optional AI summary",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "tag": { "type": "string", "enum": ["IDEA", "MEETING", "PERSONAL", "STRATEGY"] },
+        "pinned": { "type": "boolean" },
+        "aiSummary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "content", "tag", "pinned", "aiSummary", "createdAt", "updatedAt"]
+    },
+    "ProjectItem": {
+      "title": "ProjectItem",
+      "description": "Tracked project with milestones and progress",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["PLANNING", "ACTIVE", "ON_HOLD", "COMPLETED"] },
+        "progress": { "type": "integer" },
+        "deadline": { "type": "string" },
+        "milestones": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "description", "status", "progress", "deadline", "milestones", "createdAt", "updatedAt"]
+    },
+    "ResearchReport": {
+      "title": "ResearchReport",
+      "description": "AI-generated structured business research report",
+      "type": "object",
+      "properties": {
+        "topic": { "type": "string" },
+        "summary": { "type": "string" },
+        "opportunities": { "type": "array" },
+        "risks": { "type": "array" },
+        "nextSteps": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["topic", "summary", "opportunities", "risks", "nextSteps", "createdAt", "updatedAt"]
+    },
+    "AutomationWorkflow": {
+      "title": "AutomationWorkflow",
+      "description": "Executable AI automation workflow definition",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "triggerType": { "type": "string", "enum": ["MANUAL", "MORNING_BRIEFING", "TASK_COMPLETED", "RESEARCH_SAVED", "VOICE_COMMAND"] },
+        "actionType": { "type": "string", "enum": ["AI_BRIEFING", "TTS_TASK_SUMMARY", "CREATE_SMART_TASK", "RESEARCH_DIGEST"] },
+        "promptTemplate": { "type": "string" },
+        "enabled": { "type": "boolean" },
+        "lastStatus": { "type": "string", "enum": ["IDLE", "RUNNING", "SUCCESS", "FAILED"] },
+        "lastOutput": { "type": "string" },
+        "runCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "description", "triggerType", "actionType", "promptTemplate", "enabled", "lastStatus", "lastOutput", "runCount", "createdAt", "updatedAt"]
+    },
+    "AutomationRun": {
+      "title": "AutomationRun",
+      "description": "Execution log entry for an automation workflow",
+      "type": "object",
+      "properties": {
+        "automationId": { "type": "string" },
+        "automationName": { "type": "string" },
+        "triggerType": { "type": "string" },
+        "actionType": { "type": "string" },
+        "status": { "type": "string", "enum": ["SUCCESS", "FAILED"] },
+        "output": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["automationId", "automationName", "triggerType", "actionType", "status", "output", "createdAt"]
+    },
+    "MemoryItem": {
+      "title": "MemoryItem",
+      "description": "Persistent user memory used to personalize JARVIS responses",
+      "type": "object",
+      "properties": {
+        "content": { "type": "string" },
+        "category": { "type": "string", "enum": ["PREFERENCE", "FACT", "GOAL", "CONTEXT"] },
+        "importance": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["content", "category", "importance", "active", "createdAt", "updatedAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Audit log of user and AI assistant actions",
+      "type": "object",
+      "properties": {
+        "module": { "type": "string" },
+        "title": { "type": "string" },
+        "detail": { "type": "string" },
+        "status": { "type": "string", "enum": ["INFO", "SUCCESS", "WARNING"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["module", "title", "detail", "status", "createdAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Persistent AI Assistant chat message",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "text": { "type": "string" },
+        "language": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["role", "text", "language", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile and assistant configuration"
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/TaskItem" },
+      "description": "Daily tasks owned by user"
+    },
+    "/users/{userId}/reminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/ReminderItem" },
+      "description": "Smart reminders owned by user"
+    },
+    "/users/{userId}/calendarEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/CalendarEvent" },
+      "description": "Calendar events owned by user"
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/NoteItem" },
+      "description": "Notes and ideas owned by user"
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/ProjectItem" },
+      "description": "Projects owned by user"
+    },
+    "/users/{userId}/researchReports/{reportId}": {
+      "schema": { "$ref": "#/entities/ResearchReport" },
+      "description": "Business research reports owned by user"
+    },
+    "/users/{userId}/automations/{automationId}": {
+      "schema": { "$ref": "#/entities/AutomationWorkflow" },
+      "description": "AI automation workflows owned by user"
+    },
+    "/users/{userId}/automationRuns/{runId}": {
+      "schema": { "$ref": "#/entities/AutomationRun" },
+      "description": "Automation execution history owned by user"
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/MemoryItem" },
+      "description": "Persistent AI memory items owned by user"
+    },
+    "/users/{userId}/activities/{activityId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Activity history logs owned by user"
+    },
+    "/users/{userId}/chatMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Persistent AI chat history owned by user"
+    }
+  }
+}

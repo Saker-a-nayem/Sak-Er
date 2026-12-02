@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix JARVIS বাংলা",
+  "description": "Futuristic Bengali-first personal AI assistant dashboard with voice, Gemini TTS, tasks, reminders, calendar, notes, projects, research, automation, and cloud memory.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
